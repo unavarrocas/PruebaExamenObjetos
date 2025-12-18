@@ -1,6 +1,7 @@
 package hotel;
 
 import java.io.File;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -10,8 +11,9 @@ public class Aplicacion {
 		// TODO Auto-generated method stub
 		
 		ArrayList<Habitacion> listaHabitaciones = new ArrayList<Habitacion>();
+		Scanner sc = new Scanner(System.in);
 		
-		File file = new File("C:\\Users\\1AWA-14\\eclipse-workspace\\PruebaExamenObjetos\\src\\hotel\\habitaciones.txt");
+		File file = new File("C:\\Users\\1AWA-14\\git\\PruebaExamenObjetos\\PruebaExamenObjetos\\src\\hotel\\habitaciones.txt");
 		
 		try {
 			
@@ -60,11 +62,96 @@ public class Aplicacion {
 		listaHabitacionesVip.add(newHabVip2);
 		listaHabitacionesVip.add(newHabVip3);
 		
-		for (int i = 0;i < listaHabitacionesVip.size();i++) {
+		for (HabitacionVip vip : listaHabitacionesVip) {
 			
-			System.out.println(listaHabitacionesVip.get(i));
+			System.out.println(vip);
 			
 		}
+		
+		HotelVip hotel1 = new HotelVip();
+		HotelVip hotel2 = new HotelVip();
+		
+		hotel1.setNombre("Hotel VIP 1");
+		hotel2.setNombre("Hotel VIP 2");
+		
+		hotel1.añadirHabitacion(newHabVip1);
+		hotel1.añadirHabitacion(newHabVip2);
+		
+		hotel2.añadirHabitacion(newHabVip3);
+		
+		System.out.println("Hoteles VIP:");
+		
+		System.out.println(hotel1);
+		System.out.println(hotel2);
+		
+		int nHabModif = 0;
+		boolean existe = false;
+		
+		System.out.println("Introduzca el número de habitación cuyo nº de ocupantes desea modificar: ");
+		nHabModif = Integer.parseInt(sc.nextLine());
+		
+		for (Habitacion habitacion : listaHabitaciones) {
+			
+			if (habitacion.getNumHabitacion() == nHabModif) {
+				
+				existe = true;
+				break;
+				
+			}
+			
+		}
+		
+		if (!existe) {
+			
+			System.out.println("El número de habitación introducido no existe.");
+			
+		} else {
+			
+			int newNumIntegrantes = 0;
+			
+			System.out.println("Introduzca el nuevo nº de ocupantes: ");
+			newNumIntegrantes = Integer.parseInt(sc.nextLine());
+			
+			if (newNumIntegrantes <= 4 && newNumIntegrantes >= 1) {
+				
+				for (Habitacion habitacion : listaHabitaciones) {
+					
+					if (habitacion.getNumHabitacion() == nHabModif) {
+						
+						habitacion.setNumOcupantes(newNumIntegrantes);
+						break;
+						
+					}
+					
+				}
+				
+				System.out.println(listaHabitaciones);
+				
+			} else {
+				
+				System.out.println("El número de ocupantes introducido no es correcto.");
+				
+			}
+			
+		}
+		
+		sc.close();
+		
+		try {
+			
+			PrintWriter pw = new PrintWriter(file);
+			
+			
+			
+			pw.close();
+			
+		} catch (Exception e) {
+			
+			System.out.println("Ha habido un error en la escritura del fichero: " + e.getMessage());
+			
+		}
+		
+		
 
 	}
 

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class HotelVip {
 	
 	private String nombre;
-	private ArrayList<HabitacionVip> listaHabVip;
+	private ArrayList<HabitacionVip> listaHabVip = new ArrayList<HabitacionVip>();
 	
 	// CONSTRUCTOR
 	
@@ -27,12 +27,29 @@ public class HotelVip {
 	
 	@Override
 	public String toString() {
-		return "HotelVip [nombre=" + nombre + ", listaHabVip=" + listaHabVip + "]";
+		
+		String habitacionesVip = "";
+		
+		for (int i = 0;i < listaHabVip.size();i++) {
+			
+			if (i == listaHabVip.size() - 1) {
+				
+				habitacionesVip += listaHabVip.get(i).toString();
+				
+			} else {
+				
+				habitacionesVip += listaHabVip.get(i).toString() + ", ";
+				
+			}
+				
+		}
+		
+		return "HotelVip [nombre=" + nombre + ", listaHabVip=" + habitacionesVip + "]";
 	}
 
 	// METODOS
 	
-	public void añadirHabitacion (ArrayList<HabitacionVip> listaHabVip, HabitacionVip habitacion) {
+	public void añadirHabitacion (HabitacionVip habitacion) {
 		
 		listaHabVip.add(habitacion);
 		
